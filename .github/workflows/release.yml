@@ -83,7 +83,7 @@ jobs:
             tar -czf "dist/easygamechat-${GOOS}-${GOARCH}.tar.gz" -C build "$binary" -C "$GITHUB_WORKSPACE" LICENSE
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: easygamechat-${{ matrix.goos }}-${{ matrix.goarch }}
           path: dist/*
@@ -103,7 +103,7 @@ jobs:
           tar -czf "dist/easygamechat-cpp-${GITHUB_REF_NAME}.tar.gz" -C dist/cpp .
           rm -rf dist/cpp
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: easygamechat-cpp
           path: dist/*.tar.gz
