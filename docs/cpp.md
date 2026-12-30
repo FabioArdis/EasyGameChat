@@ -31,20 +31,26 @@ Pass the install prefix with `-DCMAKE_PREFIX_PATH=/path/to/prefix` when it is no
 
 ```cpp
 #include <easygamechat/easygamechat.hpp>
+#include <chrono>
 #include <iostream>
+#include <thread>
 
-egc::EasyGameChat client("127.0.0.1", 3000);
-client.setTLSVerification(false); // development only
-
-client.setMessageCallback([](const std::string& sender, const std::string& text) {
-  std::cout << "[" << sender << "] " << text << "\n";
-});
-
-if (!client.connect("alice", "")) {
-  return 1;
+int main() {
+  egc::EasyGameChat client("127.0.0.1", 3000);
+  client.setTLSVerification(false);  // Local development server only.
+  client.setMessageCallback([](const std::string& sender, const std::string& text) {
+    std::cout << "[" << sender << "] " << text << std::endl;
+  });
+  if (!client.connect("bob", "")) {
+    return 1;
+  }
+  // Allow for the initial 100 ms send interval in 0.4.0.
+  std::this_thread::sleep_for(std::chrono::milliseconds(200));
+  if (!client.sendMessage("hello from C++")) {
+    return 1;
+  }
+  std::cin.get();  // Press Enter to disconnect.
 }
-
-client.sendMessage("hello");
 ```
 
 `setTLSVerification` must be called before `connect`. Certificate verification is enabled by default.
