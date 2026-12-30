@@ -22,13 +22,19 @@ go run . --dev
 Then connect:
 
 ```python
+import time
 from easygamechat import EasyGameChat
 
 client = EasyGameChat("127.0.0.1", 3000, verify_cert=False)
 client.set_message_callback(lambda sender, text: print(f"[{sender}] {text}"))
-client.connect("alice", "")
-client.send_message("hello")
-client.disconnect()
+if not client.connect("alice", ""):
+    raise RuntimeError("Could not connect")
+try:
+    time.sleep(0.2)  # Allow for the initial 100 ms send interval in 0.4.0.
+    if not client.send_message("hello"):
+        raise RuntimeError("Message was not sent")
+finally:
+    client.disconnect()
 ```
 
 `verify_cert=False` is only for the self-signed development certificate. Certificate verification is enabled by default.

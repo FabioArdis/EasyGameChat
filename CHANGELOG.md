@@ -6,6 +6,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+### Fixed
+
+- The Python and C++ quickstarts now account for the first send interval and check whether the message was sent. The documentation shows what the other client receives.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added

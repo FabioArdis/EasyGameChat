@@ -45,11 +45,16 @@ The server does not request client certificates, so the client certificate argum
 ## Messages
 
 ```python
+import time
+
+
 def on_message(sender: str, text: str) -> None:
     print(f"[{sender}] {text}")
 
 client.set_message_callback(on_message)
-client.send_message("hello")
+time.sleep(0.2)  # Allow for the initial 100 ms send interval in 0.4.0.
+if not client.send_message("hello"):
+    raise RuntimeError("Message was not sent")
 ```
 
 - The callback runs on the receive thread. Keep it short and do not block it.
